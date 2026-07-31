@@ -1,101 +1,113 @@
 ﻿"use client";
 
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { useEffect, useRef } from "react";
+import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import services from "@/data/services";
+import "./Services.css";
 
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
-
-const services = [
-  {
-    number: "01",
-    title: "Drone Manufacturing",
-    description:
-      "Custom UAV design and manufacturing for industrial applications.",
-    image: "/services/drone-manufacturing.jpg",
-  },
-  {
-    number: "02",
-    title: "Survey & Mapping",
-    description:
-      "High-accuracy aerial mapping and GIS data collection.",
-    image: "/services/mapping.jpg",
-  },
-  {
-    number: "03",
-    title: "Thermal Inspection",
-    description:
-      "Thermal imaging for solar plants and industrial assets.",
-    image: "/services/thermal.jpg",
-  },
-  {
-    number: "04",
-    title: "Industrial Inspection",
-    description:
-      "Inspection of towers, pipelines and infrastructure.",
-    image: "/services/industrial.jpg",
-  },
-  {
-    number: "05",
-    title: "Agriculture Solutions",
-    description:
-      "Crop monitoring, spraying and multispectral analysis.",
-    image: "/services/agriculture.jpg",
-  },
-  {
-    number: "06",
-    title: "Spectrography",
-    description:
-      "Advanced spectral imaging and environmental analysis.",
-    image: "/services/spectrography.jpg",
-  },
-];
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Services() {
+  const rowsRef = useRef([]);
+
+  useEffect(() => {
+    rowsRef.current.forEach((row) => {
+      if (!row) return;
+
+      const image = row.querySelector(".service-image");
+      const content = row.querySelector(".service-content");
+
+      const reverse = row.classList.contains("reverse");
+
+      // Image Animation
+      gsap.fromTo(
+        image,
+        {
+          x: reverse ? -150 : 150,
+          opacity: 0,
+          scale: 0.9,
+        },
+        {
+          x: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 1.3,
+          ease: "power4.out",
+          scrollTrigger: {
+            trigger: row,
+            start: "top 70%",
+            end: "bottom 30%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      // Content Animation
+      gsap.fromTo(
+        content,
+        {
+          x: reverse ? 150 : -150,
+          opacity: 0,
+        },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 1.3,
+          ease: "power4.out",
+          scrollTrigger: {
+            trigger: row,
+            start: "top 70%",
+            end: "bottom 30%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+    });
+
+    return () => ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+  }, []);
+
   return (
     <section id="services" className="services-section">
       <div className="container">
         <h2 className="section-title">Our Services</h2>
 
-                <Swiper
-        modules={[Autoplay, Pagination, Navigation]}
-        slidesPerView={1}
-        spaceBetween={30}
-        loop={true}
-        speed={1000}
-        grabCursor={true}
-        navigation={true}
-        pagination={{
-            clickable: true,
-        }}
-        autoplay={{
-            delay: 2000,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true,
-        }}
-        >
-          {services.map((service, index) => (
-            <SwiperSlide key={index}>
-              <div
-                className="service-slide"
-                style={{
-                  backgroundImage: `url(${service.image})`,
-                }}
-              >
-                <div className="overlay">
-                  <span>{service.number}</span>
+        {services.map((service, index) => (
+          <div
+            key={service.id}
+            ref={(el) => (rowsRef.current[index] = el)}
+            className={`service-row ${
+              index % 2 === 0 ? "normal" : "reverse"
+            }`}
+          >
+            {/* Image */}
+            <div className="service-image">
+              <img
+                src={service.heroImage}
+                alt={service.title}
+              />
+            </div>
 
-                  <h3>{service.title}</h3>
+            {/* Content */}
+            <div className="service-content">
+              <span className="service-number">
+                {service.number}
+              </span>
 
-                  <p>{service.description}</p>
+              <h3>{service.title}</h3>
 
-                  <button>Learn More</button>
-                </div>
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+              <p>{service.description}</p>
+
+              <Link href={`/services/${service.id}`}>
+                <button className="service-btn">
+                  Learn More →
+                </button>
+              </Link>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

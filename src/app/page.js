@@ -16,156 +16,126 @@ import {
 } from "react-icons/md";
 
 import Navbar from "@/components/Navbar";
+import Hero3D from "@/components/Hero3D";
+import Background from "@/components/Background";
 import Services from "@/components/Services";
 import LogoCarousel from "@/components/LogoCarousel";
+import Products from "@/components/Products";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
-  const products = [
-    "Agriculture Drones",
-    "VTOL Drones",
-    "Survey Drones",
-    "Rovers",
-    "Scare Guns",
-  ];
-
-
-
   return (
     <main className="bg-black text-white min-h-screen">
 
       <Navbar />
 
-      {/* HERO */}
-      <section className="relative h-screen flex items-center justify-center text-center px-6 overflow-hidden">
-        <video
-          className="absolute left-0 right-0 top-4 w-full h-[calc(100%-1rem)] object-cover"
-          src="/videos/pixelbin-video.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-        />
+      <Hero3D />
 
-        <div className="absolute inset-0 bg-black/60" />
+      {/* Everything below Hero3D shares the animated background */}
+   
 
-        <div className="relative z-10 max-w-4xl">
-          <h1 className="text-6xl md:text-7xl font-bold">
-            MARCG Drones &
-            <span className="text-cyan-400"> Innovations</span>
-          </h1>
+          {/* ABOUT */}
+          <section id="about" className="about-section">
 
-          <p className="text-xl mt-6 text-gray-300 max-w-3xl mx-auto">
-            Transforming Industries Through Drone Innovation
-          </p>
+            <div className="about-container">
 
-          <p className="mt-4 text-gray-400 max-w-4xl mx-auto">
-            Advanced UAV Solutions for Solar Inspection,
-            Thermal Analysis, Agriculture, Mapping,
-            Industrial Inspection and Custom Drone Development.
-          </p>
-
-          <button className="mt-8 px-8 py-4 bg-cyan-500 rounded-lg font-semibold hover:bg-cyan-600">
-            Get Quote
-          </button>
-        </div>
-      </section>
-
-      {/* ABOUT */}
-      <section id="about" className="py-24 px-6 max-w-7xl mx-auto">
-        <h2 className="text-5xl font-bold text-center mb-12">
-          About Us
-        </h2>
-
-        <p className="text-lg text-gray-300 leading-8">
-          MARCG Drones & Innovations Pvt Ltd is a technology-driven
-          company specializing in UAV manufacturing, aerial inspections,
-          thermography, mapping, surveying and industrial drone solutions.
-          We deliver innovative, reliable and cost-effective drone services
-          that improve safety, efficiency and decision making.
-        </p>
-
-        <div className="grid md:grid-cols-2 gap-10 mt-12">
-          <div className="bg-gray-900 p-8 rounded-xl">
-            <h3 className="text-2xl font-bold text-cyan-400 mb-4">
-              Vision
-            </h3>
-
-            <p>
-              To become a leading provider of drone-based industrial
-              solutions and UAV technologies.
-            </p>
-          </div>
-
-          <div className="bg-gray-900 p-8 rounded-xl">
-            <h3 className="text-2xl font-bold text-cyan-400 mb-4">
-              Mission
-            </h3>
-
-            <p>
-              Deliver world-class drone services while helping industries
-              improve safety, productivity and sustainability.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <Services />
-
-     
-
-      <LogoCarousel />
-
-      {/* PRODUCTS */}
-      <section id="products" className="py-24 bg-gray-950 px-6">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-5xl font-bold text-center mb-16">
-            Products
-          </h2>
-
-          <div className="grid md:grid-cols-4 gap-8">
-            {products.map((product, index) => (
-              <div
-                key={index}
-                className="bg-gray-900 p-8 rounded-xl text-center"
-              >
-                <MdPrecisionManufacturing className="text-5xl text-cyan-400 mx-auto mb-4" />
-                <h3>{product}</h3>
+              <div className="about-header">
+                <h2>About Us</h2>
+                <div className="heading-line"></div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-       <Projects />
 
-      {/* GALLERY */}
-      <section id="gallery" className="py-24 bg-gray-950 px-6">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-5xl font-bold text-center mb-16">
-            Gallery
-          </h2>
+              <div className="about-content">
+                <p>
+                  <span>MARCG Drones & Innovations Pvt. Ltd.</span> is a
+                  technology-driven company specializing in UAV manufacturing,
+                  aerial inspections, thermography, mapping, surveying and
+                  industrial drone solutions.
 
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="h-60 bg-gray-800 rounded-xl flex items-center justify-center">
-              Solar Inspection Images
+                  We provide innovative, reliable and cost-effective drone
+                  technologies that enhance safety, productivity and
+                  operational efficiency across multiple industries.
+                </p>
+              </div>
+
+              <div className="about-grid">
+
+                <div className="about-card">
+                  <div className="icon">🎯</div>
+
+                  <h3>Vision</h3>
+
+                  <p>
+                    To become a leading provider of drone-based industrial
+                    solutions and advanced UAV technologies, empowering
+                    industries with innovative aerial intelligence.
+                  </p>
+                </div>
+
+                <div className="about-card">
+                  <div className="icon">🚀</div>
+
+                  <h3>Mission</h3>
+
+                  <p>
+                    Deliver world-class drone services and intelligent UAV
+                    solutions while improving safety, productivity,
+                    sustainability and operational excellence.
+                  </p>
+                </div>
+
+              </div>
+
             </div>
 
-            <div className="h-60 bg-gray-800 rounded-xl flex items-center justify-center">
-              Drone Videos
+          </section>
+
+          <Services />
+
+          <LogoCarousel />
+
+          <Products />
+
+          <Projects preview={true} />
+
+          {/* GALLERY */}
+          <section
+            id="gallery"
+            className="py-24 bg-transparent px-6"
+          >
+
+            <div className="max-w-7xl mx-auto">
+
+              <h2 className="text-5xl font-bold text-center mb-16">
+                Gallery
+              </h2>
+
+              <div className="grid md:grid-cols-3 gap-6">
+
+                <div className="h-60 bg-gray-800 rounded-xl flex items-center justify-center">
+                  Solar Inspection Images
+                </div>
+
+                <div className="h-60 bg-gray-800 rounded-xl flex items-center justify-center">
+                  Drone Videos
+                </div>
+
+                <div className="h-60 bg-gray-800 rounded-xl flex items-center justify-center">
+                  Drone Demonstrations
+                </div>
+
+              </div>
+
             </div>
 
-            <div className="h-60 bg-gray-800 rounded-xl flex items-center justify-center">
-              Drone Demonstrations
-            </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <Contact />
-      <Footer />
+          <Contact />
+
+          <Footer />
+
+
     </main>
   );
 }

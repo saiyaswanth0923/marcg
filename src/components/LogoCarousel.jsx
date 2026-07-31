@@ -12,15 +12,17 @@ const logos = [
 export default function LogoCarousel() {
   return (
     <section className="logo-section">
-      <h2>Industries We Serve</h2>
+      <div className="container">
+        <h2>Industries We Serve</h2>
 
-      <div className="logo-slider">
-        <div className="logo-track">
-          {[...logos, ...logos].map((logo, index) => (
-            <div className="logo-item" key={index}>
-              <img src={logo} alt="Industry Logo" />
-            </div>
-          ))}
+        <div className="logo-slider">
+          <div className="logo-track">
+            {[...logos, ...logos].map((logo, index) => (
+              <div className="logo-item" key={index}>
+                <img src={logo} alt="Industry Logo" />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

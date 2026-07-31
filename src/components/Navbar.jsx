@@ -1,48 +1,185 @@
 ﻿"use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import products from "@/data/products";
+import "./Navbar.css";
 
 export default function Navbar() {
   const navItems = [
     "About",
+    "Drone Tech",
     "Services",
     "Products",
     "Projects",
     "Gallery",
     "Contact",
   ];
+
   const [activeItem, setActiveItem] = useState("About");
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 backdrop-blur-sm border-b border-slate-300 shadow-sm bg-transparent">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-
-        <div className="flex items-center gap-3">
-          <div className="h-16 w-18 bg-white overflow-hidden">
+    <nav className="navbar">
+      <div className="navbar-container">
+        {/* ================= LOGO ================= */}
+        <div className="navbar-logo">
+          <div className="logo-image">
             <img
               src="/images/marcg.jpeg"
               alt="MARCG logo"
-              className="h-full w-full object-cover"
             />
           </div>
-          <h1 className="text-2xl font-bold text-cyan-600 tracking-wider">
-            MARCG DRONES
-          </h1>
+
+          <h1 className="logo-text">MARCG DRONES</h1>
         </div>
 
-        <div className="hidden md:flex items-center ml-auto">
-          {navItems.map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              onClick={() => setActiveItem(item)}
-              className={`mx-3 text-base font-bold transition-colors duration-300 ${
-                activeItem === item ? "text-cyan-600" : "text-white"
-              }`}
-            >
-              {item}
-            </a>
-          ))}
+        {/* ================= NAV ITEMS ================= */}
+        <div className="navbar-links">
+          {navItems.map((item) => {
+            /* ================= DRONE TECH MEGA MENU ================= */
+            if (item === "Drone Tech") {
+              return (
+                <div key={item} className="nav-item dropdown">
+                  <span
+                    onClick={() => setActiveItem(item)}
+                    className={`nav-link ${
+                      activeItem === item ? "active" : ""
+                    }`}
+                  >
+                    Drone Tech ▾
+                  </span>
+
+                  <div className="mega-menu">
+                    <div className="mega-menu-grid">
+                      {/* LEFT IMAGE CARD */}
+                      <div className="mega-card">
+                        <img
+                          src="/images/drone-tech/agri-drone.jpg"
+                          alt="Agricultural Drone"
+                        />
+
+                        <div className="mega-card-overlay">
+                          <h3>Agricultural Drone for Spraying</h3>
+
+                          <Link href="/products/agri-drone">
+                            Learn More →
+                          </Link>
+                        </div>
+                      </div>
+
+                      {/* PRODUCTS COLUMN */}
+                      <div className="mega-column">
+                        <h3>Products</h3>
+
+                        <Link href="/products/agri-drone">
+                          Agricultural Drone
+                        </Link>
+
+                        <Link href="/products/fpv-drone">
+                          FPV Drone
+                        </Link>
+
+                        <Link href="/products/tethered-drone">
+                          Tethered Drone
+                        </Link>
+
+                        <Link href="/products/warehouse-drone">
+                          Warehouse Drone
+                        </Link>
+
+                        <Link href="/products/crowd-monitoring-drone">
+                          Crowd Monitoring Drone
+                        </Link>
+
+                        <Link href="/products/firefighting-drone">
+                          Firefighting Drone
+                        </Link>
+
+                        <Link href="/products/logistics-drone">
+                          Logistics Drone
+                        </Link>
+                      </div>
+
+                      {/* SERVICES COLUMN */}
+                      <div className="mega-column">
+                        <h3>Heavy Pay load Drones</h3>
+
+                        <Link href="/services/mapping">
+                          Rescue Drone 
+                        </Link>
+
+                        <Link href="/services/videography">
+                          VTOL Drones 
+                        </Link>
+
+                        <Link href="/services/spraying">
+                          Transporting Missionaries and critical logistics
+                        </Link>
+
+                        <Link href="/services/delivery">
+                          Drone Delivery
+                        </Link>
+
+                        <Link href="/services/hardware">
+                          Hardware, Software & Firmware
+                        </Link>
+
+                        <Link href="/services/drone-in-a-box">
+                          Drone-In-A-Box & Tethered Systems
+                        </Link>
+
+                        <Link href="/services/gis">
+                          Data, GIS & Digital Solutions
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            }
+
+            /* ================= PRODUCTS DROPDOWN ================= */
+            if (item === "Products") {
+              return (
+                <div key={item} className="nav-item dropdown">
+                  <span
+                    onClick={() => setActiveItem(item)}
+                    className={`nav-link ${
+                      activeItem === item ? "active" : ""
+                    }`}
+                  >
+                    Products ▾
+                  </span>
+
+                  <div className="products-dropdown">
+                    {products.map((product) => (
+                      <Link
+                        key={product.id}
+                        href={`/products/${product.id}`}
+                        onClick={() => setActiveItem("Products")}
+                      >
+                        {product.title}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            }
+
+            /* ================= NORMAL ITEMS ================= */
+            return (
+              <a
+                key={item}
+                href={`#${item.toLowerCase().replace(/ /g, "-")}`}
+                onClick={() => setActiveItem(item)}
+                className={`nav-link ${
+                  activeItem === item ? "active" : ""
+                }`}
+              >
+                {item}
+              </a>
+            );
+          })}
         </div>
       </div>
     </nav>

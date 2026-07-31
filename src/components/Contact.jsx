@@ -3,7 +3,7 @@
 export default function Contact() {
   return (
     <section id="contact" className="contact-section">
-      <div className="contact-container">
+      <div className="container contact-container">
 
         <h2 className="contact-title">
           GET IN TOUCH

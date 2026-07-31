@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 const projects = [
   {
     id: "PRJ-1042",
     title: "NTPC Pollution Control System",
-    image: "/projects/project1.jpg",
+    image: "/images/ntpc pollution control.png",
     description:
       "Autonomous aerial monitoring of industrial emissions.",
     details:
@@ -18,7 +19,7 @@ const projects = [
   {
     id: "PRJ-2187",
     title: "INS Dega Heavy Transportation Rover",
-    image: "/projects/project2.jpg",
+    image: "/images/dega.png",
     description:
       "Naval base heavy-load autonomous ground vehicle.",
     details:
@@ -31,7 +32,7 @@ const projects = [
   {
     id: "PRJ-3391",
     title: "1AER Anti-Tank Rover",
-    image: "/projects/project3.jpg",
+    image: "/images/anti-tankmine.png",
     description:
       "Counter-armour unmanned ground vehicle system.",
     details:
@@ -159,59 +160,63 @@ const projects = [
   },
 ];
 
-export default function Projects() {
+export default function Projects({ preview = false }) {
   const [selectedProject, setSelectedProject] = useState(null);
+  const displayedProjects = preview ? projects.slice(0, 5) : projects;
 
   return (
     <section id="projects" className="projects-section">
+      <div className="container">
+        <h2 className="section-title">
+          Our Projects
+        </h2>
 
-      <h2 className="section-title">
-        Our Projects
-      </h2>
+        <div className="projects-grid">
 
-      <div className="projects-grid">
+          {displayedProjects.map((project, index) => (
+            <div
+              key={index}
+              className={`project-card ${project.color}`}
+              onClick={() => setSelectedProject(project)}
+              style={{ "--card-hover-image": `url(${encodeURI(project.image)})` }}
+            >
+              <div className="project-content">
 
-        {projects.map((project, index) => (
-          <div
-            key={index}
-            className={`project-card ${project.color}`}
-            onClick={() => setSelectedProject(project)}
-          >
-            <div className="project-image">
-              <img
-                src={project.image}
-                alt={project.title}
-              />
-            </div>
-
-            <div className="project-content">
-
-              <div className="card-header">
-                <span>
-                  SYS.ID: {project.id}
-                </span>
-
-                <span className="active-status">
-                  ● ACTIVE
-                </span>
-              </div>
-
-              <h3>{project.title}</h3>
-
-              <p>{project.description}</p>
-
-              <div className="project-tags">
-                {project.tags.map((tag, i) => (
-                  <span key={i}>
-                    {tag}
+                <div className="card-header">
+                  <span>
+                    SYS.ID: {project.id}
                   </span>
-                ))}
+
+                  <span className="active-status">
+                    ● ACTIVE
+                  </span>
+                </div>
+
+                <h3>{project.title}</h3>
+
+                <p>{project.description}</p>
+
+                <div className="project-tags">
+                  {project.tags.map((tag, i) => (
+                    <span key={i}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
               </div>
-
             </div>
-          </div>
-        ))}
+          ))}
 
+        </div>
+
+        {preview && (
+          <div className="view-all-wrapper">
+            <Link href="/projects" className="view-all-button">
+              View All Projects
+            </Link>
+          </div>
+        )}
       </div>
 
       {selectedProject && (
