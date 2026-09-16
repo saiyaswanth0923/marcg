@@ -13,7 +13,7 @@
   background: #000;
   color: #fff;
   width: 100%;
-  padding: 100px 0;
+  padding: 30px 0;
   overflow: hidden;
 }
 
@@ -42,7 +42,7 @@
   font-size: 3.5rem;
   font-weight: 700;
   color: #00d4ff;
-  margin-bottom: 90px;
+  margin-bottom: 50px;
   position: relative;
 }
 
@@ -57,6 +57,55 @@
 }
 
 /* =====================================================
+   SERVICES CATEGORY OPTIONS
+===================================================== */
+
+.services-options {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 80px;
+  flex-wrap: wrap;
+}
+
+.service-option-btn {
+  padding: 14px 28px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.service-option-btn:hover {
+  background: rgba(0, 212, 255, 0.12);
+  border-color: rgba(0, 212, 255, 0.35);
+  color: #00d4ff;
+  transform: translateY(-3px);
+}
+
+.service-option-btn.active {
+  background: linear-gradient(
+    135deg,
+    #00d4ff,
+    #2563eb
+  );
+
+  border-color: transparent;
+  color: #ffffff;
+
+  box-shadow: 0 12px 28px rgba(0, 212, 255, 0.28);
+}
+
+/* =====================================================
    SERVICE ROW
 ===================================================== */
 
@@ -65,10 +114,9 @@
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 60px;
-  margin-bottom: 70px;
-  min-height: 420px;
+  margin-bottom: 30px;
   position: relative;
-  padding-bottom: 100px;
+  padding-bottom: 50px;
 }
 
 /* =====================================================
@@ -92,20 +140,13 @@
 }
 
 /* =====================================================
-   IMAGE
+   IMAGE TO VIDEO HOVER EFFECT
 ===================================================== */
 
 .service-image {
   position: relative;
-}
-
-.service-image::before {
-  content: "";
-  position: absolute;
-  inset: -10px;
-  border-radius: 38px;
-  border: 1px solid rgba(59, 130, 246, 0.35);
-  pointer-events: none;
+  overflow: hidden;
+  border-radius: 24px;
 }
 
 .service-image img {
@@ -113,15 +154,33 @@
   height: 380px;
   object-fit: cover;
   border-radius: 24px;
+  display: block;
   transition: 0.5s ease;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
 }
 
 .service-image img:hover {
   transform: scale(1.04);
-  box-shadow:
-    0 35px 70px rgba(0, 0, 0, 0.8),
-    0 0 35px rgba(59, 130, 246, 0.35);
+}
+
+/* Video hidden initially */
+
+.service-hover-video {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hover effect */
+
+.service-image:hover .service-preview-image {
+  opacity: 0;
+  transform: scale(1.05);
+}
+
+.service-image:hover .service-hover-video {
+  opacity: 1;
 }
 
 /* =====================================================
@@ -168,10 +227,13 @@
   padding: 14px 30px;
   border: none;
   border-radius: 50px;
+
   background: #00d4ff;
   color: #000;
+
   font-size: 15px;
   font-weight: 600;
+
   cursor: pointer;
   transition: all 0.35s ease;
 }
@@ -192,8 +254,10 @@
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
+
   width: 120px;
   height: 2px;
+
   background: linear-gradient(
     to right,
     transparent,
@@ -227,7 +291,8 @@
     font-size: 2.4rem;
   }
 
-  .service-image img {
+  .service-preview-image,
+  .service-hover-video {
     height: 450px;
   }
 }
@@ -253,15 +318,13 @@
 
   .service-content {
     order: 2 !important;
-  }
-
-  .service-image img {
-    height: 420px;
-  }
-
-  .service-content {
     text-align: center;
     align-items: center;
+  }
+
+  .service-preview-image,
+  .service-hover-video {
+    height: 420px;
   }
 }
 
@@ -280,7 +343,19 @@
 
   .section-title {
     font-size: 2.5rem;
+    margin-bottom: 40px;
+  }
+
+  .services-options {
+    flex-direction: column;
+    gap: 14px;
     margin-bottom: 60px;
+  }
+
+  .service-option-btn {
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
   }
 
   .service-row {
@@ -289,7 +364,8 @@
     padding-bottom: 70px;
   }
 
-  .service-image img {
+  .service-preview-image,
+  .service-hover-video {
     height: 320px;
     border-radius: 20px;
   }
@@ -326,7 +402,8 @@
     font-size: 2rem;
   }
 
-  .service-image img {
+  .service-preview-image,
+  .service-hover-video {
     height: 250px;
   }
 
@@ -344,7 +421,7 @@
 
   .service-btn {
     width: 100%;
-    justify-content: center;
     text-align: center;
   }
 }
+

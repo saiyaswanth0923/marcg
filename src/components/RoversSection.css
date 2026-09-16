@@ -1,0 +1,379 @@
+
+/* =========================================================
+   ROVERS SECTION - COMPLETE CSS
+========================================================= */
+
+/* SECTION */
+
+.rovers-section {
+  width: 100%;
+  background: #081226;
+  padding: 100px 20px 80px;
+  margin: 0;
+}
+
+/* =========================================================
+   SECTION HEADER
+========================================================= */
+
+.section-header {
+  max-width: 1100px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: #00d4ff;
+  margin-bottom: 18px;
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  max-width: 760px;
+  margin: 0 auto;
+
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   GRID - ALIGNED WITH NAVBAR
+========================================================= */
+
+.rovers-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 32px;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.rover-card {
+  position: relative;
+
+  width: 100%;
+  height: 380px;
+
+  border-radius: 24px;
+  overflow: hidden;
+
+  cursor: pointer;
+
+  background: #0f172a;
+
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.rover-card:hover {
+  transform: translateY(-10px);
+
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================================
+   IMAGE PANEL
+========================================================= */
+
+.rover-image-panel {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+}
+
+.rover-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  display: block;
+
+  transition: transform 0.6s ease;
+}
+
+/* IMAGE ZOOM ON HOVER */
+
+.rover-card:hover .rover-image {
+  transform: scale(1.08);
+}
+
+/* =========================================================
+   DARK OVERLAY
+========================================================= */
+
+.rover-image-panel::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(2, 6, 23, 0.95) 12%,
+    rgba(2, 6, 23, 0.55) 48%,
+    rgba(2, 6, 23, 0.08) 100%
+  );
+}
+
+/* =========================================================
+   CONTENT OVERLAY
+========================================================= */
+
+.rover-content {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+
+  padding: 26px;
+
+  text-align: center;
+}
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.rover-title {
+  color: #ffffff;
+
+  font-size: 1.2rem;
+  font-weight: 700;
+
+  line-height: 1.45;
+
+  margin-bottom: 18px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.7);
+
+  /* Initial state for slide-up animation */
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.rover-btn-link {
+  text-decoration: none;
+}
+
+.rover-btn {
+  background: linear-gradient(
+    135deg,
+    #2563eb 0%,
+    #7c3aed 50%,
+    #ec4899 100%
+  );
+
+  background-size: 200% 200%;
+
+  color: #ffffff;
+
+  border: none;
+  outline: none;
+
+  padding: 12px 26px;
+
+  border-radius: 999px;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-position 0.4s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+  /* Initial state for slide-up animation */
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+.rover-btn:hover {
+  background-position: right center;
+
+  transform: translateY(-3px) scale(1.05);
+
+  box-shadow: 0 12px 28px rgba(124, 58, 237, 0.45);
+}
+
+/* =========================================================
+   SLIDE-UP ANIMATION
+========================================================= */
+
+.rover-card.show-popup .rover-title {
+  animation: slideUpTitle 0.8s ease-out forwards;
+}
+
+.rover-card.show-popup .rover-btn {
+  animation: slideUpButton 0.8s ease-out forwards;
+  animation-delay: 0.25s;
+}
+
+/* TITLE SLIDES UP FIRST */
+
+@keyframes slideUpTitle {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* BUTTON SLIDES UP SECOND */
+
+@keyframes slideUpButton {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   LARGE TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+  .section-title {
+    font-size: 2.8rem;
+  }
+
+  .rovers-grid {
+    gap: 28px;
+  }
+
+  .rover-card {
+    height: 350px;
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .rovers-grid {
+    grid-template-columns: 1fr;
+    max-width: 650px;
+    gap: 30px;
+  }
+
+  .rover-card {
+    height: 360px;
+  }
+
+  .rover-title {
+    font-size: 1.1rem;
+  }
+
+  .rover-content {
+    padding: 22px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  .rovers-section {
+    padding: 80px 16px 60px;
+  }
+
+  .section-header {
+    margin-bottom: 50px;
+  }
+
+  .section-title {
+    font-size: 2.4rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .rovers-grid {
+    max-width: 100%;
+    gap: 26px;
+  }
+
+  .rover-card {
+    height: 330px;
+  }
+
+  .rover-content {
+    padding: 20px;
+  }
+
+  .rover-title {
+    font-size: 1rem;
+  }
+
+  .rover-btn {
+    padding: 12px 22px;
+    font-size: 0.92rem;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .rover-card {
+    height: 310px;
+    border-radius: 20px;
+  }
+
+  .rover-content {
+    padding: 18px;
+  }
+
+  .rover-btn {
+    width: 100%;
+    padding: 12px 16px;
+  }
+}
+

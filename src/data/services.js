@@ -10,13 +10,11 @@ const services = [
     longDescription:
       "MARCG Drones & Innovations Pvt. Ltd. specializes in designing and manufacturing high-performance unmanned aerial vehicles (UAVs) tailored for industrial, defence, surveillance, agriculture, and commercial applications. Our drones are built using lightweight carbon fiber structures, intelligent flight controllers, RTK GPS navigation, advanced telemetry systems, and AI-assisted autonomous flight technologies. Every platform is engineered to deliver reliability, precision, long endurance, and mission-specific customization.",
 
-    heroImage: "/images/drone.png",
+    heroImage: "/images/manufracturing.png",
+    hoverVideo: "/videos/Drone_Manufacturing.mp4",
 
     gallery: [
-      "/services/drone-manufacturing/gallery1.jpg",
-      "/services/drone-manufacturing/gallery2.jpg",
-      "/services/drone-manufacturing/gallery3.jpg",
-      "/services/drone-manufacturing/gallery4.jpg",
+     
     ],
 
     features: [
@@ -49,13 +47,10 @@ const services = [
     longDescription:
       "Our aerial survey and mapping services provide high-resolution orthomosaic maps, digital surface models, terrain analysis, LiDAR mapping, volumetric calculations, and GIS data collection for engineering, mining, infrastructure, and smart city projects.",
 
-    heroImage: "/services/survey-mapping/hero.jpg",
+    heroImage: "/images/survey-mapping.png",
 
     gallery: [
-      "/services/survey-mapping/gallery1.jpg",
-      "/services/survey-mapping/gallery2.jpg",
-      "/services/survey-mapping/gallery3.jpg",
-      "/services/survey-mapping/gallery4.jpg",
+    
     ],
 
     features: [
@@ -91,10 +86,7 @@ const services = [
     heroImage: "/images/thermal-inspection.png",
 
     gallery: [
-      "/services/thermal-inspection/gallery1.jpg",
-      "/services/thermal-inspection/gallery2.jpg",
-      "/services/thermal-inspection/gallery3.jpg",
-      "/services/thermal-inspection/gallery4.jpg",
+      
     ],
 
     features: [
@@ -127,13 +119,10 @@ const services = [
     longDescription:
       "Our drone inspection solutions improve safety while reducing inspection time and operational costs. We inspect bridges, towers, wind turbines, chimneys, storage tanks, refineries, pipelines, and other industrial infrastructure without interrupting operations.",
 
-    heroImage: "/services/industrial-inspection/hero.jpg",
+    heroImage: "/images/industrial-inspection.png",
 
     gallery: [
-      "/services/industrial-inspection/gallery1.jpg",
-      "/services/industrial-inspection/gallery2.jpg",
-      "/services/industrial-inspection/gallery3.jpg",
-      "/services/industrial-inspection/gallery4.jpg",
+    
     ],
 
     features: [
@@ -166,13 +155,10 @@ const services = [
     longDescription:
       "MARCG provides precision agriculture solutions including crop monitoring, multispectral imaging, NDVI analysis, drone spraying, fertilizer spreading, and crop health assessment to improve productivity while reducing operational costs.",
 
-    heroImage: "/services/agriculture-solutions/hero.jpg",
+    heroImage: "/images/drone.png",
 
     gallery: [
-      "/services/agriculture-solutions/gallery1.jpg",
-      "/services/agriculture-solutions/gallery2.jpg",
-      "/services/agriculture-solutions/gallery3.jpg",
-      "/services/agriculture-solutions/gallery4.jpg",
+     
     ],
 
     features: [
@@ -204,13 +190,10 @@ const services = [
     longDescription:
       "Our spectrography services utilize multispectral and hyperspectral sensors mounted on drones to collect detailed spectral information for agriculture, environmental monitoring, mineral exploration, forestry, and scientific research.",
 
-    heroImage: "/services/spectrography/hero.jpg",
+    heroImage: "/images/spectrography.png",
 
     gallery: [
-      "/services/spectrography/gallery1.jpg",
-      "/services/spectrography/gallery2.jpg",
-      "/services/spectrography/gallery3.jpg",
-      "/services/spectrography/gallery4.jpg",
+     
     ],
 
     features: [

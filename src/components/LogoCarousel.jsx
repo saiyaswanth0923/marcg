@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 const logos = [
   "/images/Indian_Army_Insignia_circular.png",
   "/images/indian navy.jpg",
@@ -19,7 +21,7 @@ export default function LogoCarousel() {
           <div className="logo-track">
             {[...logos, ...logos].map((logo, index) => (
               <div className="logo-item" key={index}>
-                <img src={logo} alt="Industry Logo" />
+                <Image src={logo} alt="Industry Logo" width={160} height={80} />
               </div>
             ))}
           </div>

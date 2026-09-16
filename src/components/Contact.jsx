@@ -1,10 +1,11 @@
+
 "use client";
 
 export default function Contact() {
   return (
     <section id="contact" className="contact-section">
       <div className="container contact-container">
-
+        
         <h2 className="contact-title">
           GET IN TOUCH
         </h2>
@@ -14,7 +15,6 @@ export default function Contact() {
         <div className="contact-grid">
 
           {/* LEFT SIDE */}
-
           <div className="contact-cards">
 
             <div className="contact-card cyan">
@@ -22,7 +22,7 @@ export default function Contact() {
 
               <div>
                 <h3>Comm Link</h3>
-                <p>+91 XXXXX XXXXX</p>
+                <p>+91 9014214355</p>
               </div>
             </div>
 
@@ -31,7 +31,7 @@ export default function Contact() {
 
               <div>
                 <h3>Data Transmission</h3>
-                <p>info@marcgdrones.com</p>
+                <p>businessoperations@marcgdrones.in</p>
               </div>
             </div>
 
@@ -40,27 +40,35 @@ export default function Contact() {
 
               <div>
                 <h3>Coordinates</h3>
-                <p>
-                  Visakhapatnam,
-                  Andhra Pradesh,
-                  India
-                </p>
+
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=6-20-7,+East+Point+Colony,+Visakhapatnam,+Andhra+Pradesh,+530017"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="map-link"
+                >
+                  6-20-7, East Point Colony,<br />
+                  Visakhapatnam,<br />
+                  Andhra Pradesh,<br />
+                  India – 530017
+                </a>
               </div>
             </div>
 
           </div>
 
           {/* RIGHT SIDE */}
-
           <div className="map-container">
 
             <iframe
-              src="https://www.google.com/maps?q=Visakhapatnam,Andhra Pradesh&output=embed"
+              src="https://www.google.com/maps?q=6-20-7,+East+Point+Colony,+Visakhapatnam,+Andhra+Pradesh,+530017&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="MARCG Office Location"
             ></iframe>
 
           </div>
@@ -71,3 +79,4 @@ export default function Contact() {
     </section>
   );
 }
+

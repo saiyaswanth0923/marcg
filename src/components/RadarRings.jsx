@@ -1,56 +1,108 @@
+
 "use client";
 
-import { useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useEffect, useRef } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import "./RoversSection.css";
 
-export default function RadarRings() {
-  const groupRef = useRef();
+const rovers = [
+  {
+    title: "ANTI TANK MINE ROVER",
+    image: "/images/anti-tankmine.png",
+    link: "/rover/anti-tank-mine-rover",
+  },
+  {
+    title: "SOLAR PANEL CLEANING ROVER",
+    image: "/images/solar-pannel.png",
+    link: "/rover/solar-panel-cleaning-rover",
+  },
+  {
+    title: "GRASS CUTTING ROVER",
+    image: "/images/grass-cutting.png",
+    link: "/rover/grass-cutting-rover",
+  },
+  {
+    title: "WATER SPRAYING ROVER",
+    image: "/images/water-spraying.png",
+    link: "/rover/water-spraying-rover",
+  },
+  {
+    title: "PADDY INSTALLATION ROVER",
+    image: "/images/paddy-installation.png",
+    link: "/rover/paddy-installation-rover",
+  },
+  {
+    title: "PADDY CUTTING ROVER",
+    image: "/images/paddy-cutting.png",
+    link: "/rover/paddy-cutting-rover",
+  },
+];
 
-  useFrame(() => {
-    if (groupRef.current) {
-      groupRef.current.rotation.z += 0.001;
-    }
-  });
+export default function RoversSection() {
+  const cardRefs = useRef([]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show-popup");
+          }
+        });
+      },
+      {
+        threshold: 0.25,
+      }
+    );
+
+    cardRefs.current.forEach((card) => {
+      if (card) observer.observe(card);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <group ref={groupRef}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <mesh key={i} position={[0, 0, -0.5]}>
-          <circleGeometry args={[i * 0.4, 64]} />
-          <meshBasicMaterial
-            color="#00d4ff"
-            transparent
-            opacity={Math.max(0.1, 0.5 - i * 0.1)}
-            wireframe
-          />
-        </mesh>
-      ))}
+    <section className="rovers-section">
+      <div className="rovers-grid">
+        {rovers.map((rover, index) => (
+          <article
+            className="rover-card"
+            key={index}
+            ref={(el) => (cardRefs.current[index] = el)}
+          >
+            {/* Full background image */}
+            <div className="rover-image-panel">
+              <Image
+                src={rover.image}
+                alt={rover.title}
+                className="rover-image"
+                loading="lazy"
+                width={800}
+                height={500}
+              />
+            </div>
 
-      {/* Scan line */}
-      <lineSegments position={[0, 0, -0.5]}>
-        <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            count={2}
-            array={new Float32Array([0, 0, 0, 2, 0, 0])}
-            itemSize={3}
-          />
-        </bufferGeometry>
-        <lineBasicMaterial color="#00ff88" linewidth={2} />
-      </lineSegments>
+            {/* Overlay content */}
+            <div className="rover-content">
+              <h3 className="rover-title">
+                {rover.title}
+              </h3>
 
-      {/* Cross */}
-      <line position={[0, 0, -0.5]}>
-        <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            count={4}
-            array={new Float32Array([-2, 0, 0, 2, 0, 0, 0, -2, 0, 0, 2, 0])}
-            itemSize={3}
-          />
-        </bufferGeometry>
-        <lineBasicMaterial color="#00d4ff" linewidth={1} opacity={0.3} />
-      </line>
-    </group>
+              <Link
+                href={rover.link}
+                className="rover-btn-link"
+              >
+                <button className="rover-btn" type="button">
+                  Learn More
+                </button>
+              </Link>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
+

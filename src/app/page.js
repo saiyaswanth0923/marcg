@@ -1,35 +1,16 @@
 "use client";
 
-import {
-  FaSolarPanel,
-  FaIndustry,
-  FaMapMarkedAlt,
-  FaSeedling,
-  FaTools,
-  FaGraduationCap,
-} from "react-icons/fa";
-
-import {
-  MdOutlineFlight,
-  MdThermostat,
-  MdPrecisionManufacturing,
-} from "react-icons/md";
-
-import Navbar from "@/components/Navbar";
 import Hero3D from "@/components/Hero3D";
-import Background from "@/components/Background";
 import Services from "@/components/Services";
 import LogoCarousel from "@/components/LogoCarousel";
 import Products from "@/components/Products";
 import Projects from "@/components/Projects";
+import RoversSection from "@/components/RoversSection";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <main className="bg-black text-white min-h-screen">
-
-      <Navbar />
 
       <Hero3D />
 
@@ -95,46 +76,15 @@ export default function Home() {
 
           <LogoCarousel />
 
-          <Products />
+          <Products preview={true} />
 
           <Projects preview={true} />
 
-          {/* GALLERY */}
-          <section
-            id="gallery"
-            className="py-24 bg-transparent px-6"
-          >
+          <RoversSection />
 
-            <div className="max-w-7xl mx-auto">
-
-              <h2 className="text-5xl font-bold text-center mb-16">
-                Gallery
-              </h2>
-
-              <div className="grid md:grid-cols-3 gap-6">
-
-                <div className="h-60 bg-gray-800 rounded-xl flex items-center justify-center">
-                  Solar Inspection Images
-                </div>
-
-                <div className="h-60 bg-gray-800 rounded-xl flex items-center justify-center">
-                  Drone Videos
-                </div>
-
-                <div className="h-60 bg-gray-800 rounded-xl flex items-center justify-center">
-                  Drone Demonstrations
-                </div>
-
-              </div>
-
-            </div>
-
-          </section>
+          
 
           <Contact />
-
-          <Footer />
-
 
     </main>
   );

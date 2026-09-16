@@ -1,211 +1,935 @@
-/* ================= NAVBAR ================= */
+
+/* =========================
+   NAVBAR
+========================= */
 .navbar {
+  width: 100%;
+  background: transparent;
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
   z-index: 1000;
-  background: rgba(2, 6, 23, 0.8);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .navbar-container {
-  max-width: 1280px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 0 28px;
+  height: 74px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 32px;
+  position: relative;
 }
 
-/* ================= LOGO ================= */
+/* =========================
+   LOGO
+========================= */
 .navbar-logo {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
-.logo-image {
-  width: 70px;
-  height: 64px;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #fff;
-}
-
-.logo-image img {
-  width: 100%;
-  height: 100%;
+.navbar-logo img {
+  width: 52px;
+  height: 52px;
   object-fit: cover;
+  border-radius: 0;
 }
 
-.logo-text {
-  color: #22d3ee;
-  font-size: 1.5rem;
+.navbar-logo h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
-/* ================= NAV LINKS ================= */
-.navbar-links {
+/* =========================
+   MENU
+========================= */
+.navbar-menu {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 28px;
+  flex: 1;
+  height: 100%;
 }
 
-.nav-item {
+.navbar-menu > a,
+.menu-title {
   position: relative;
-}
-
-.nav-link {
-  color: #fff;
-  font-weight: 700;
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  height: 74px;
+  color: #ffffff;
   text-decoration: none;
-  transition: color 0.3s ease;
+  font-size: 0.96rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.25s ease;
 }
 
-.nav-link:hover,
-.nav-link.active {
-  color: #22d3ee;
+.navbar-menu > a:hover,
+.menu-title:hover,
+.navbar-menu > a.active,
+.menu-title.active {
+  color: #00c3ff;
 }
 
-/* ================= PRODUCTS DROPDOWN ================= */
-.products-dropdown {
+.navbar-menu > a.active::after,
+.menu-title.active::after {
+  content: "";
   position: absolute;
-  top: 100%;
   left: 0;
-  width: 250px;
-  background: #0f172a;
-  border-radius: 12px;
-  overflow: hidden;
+  bottom: 18px;
+  width: 100%;
+  height: 2px;
+  background: #00c3ff;
+  border-radius: 999px;
+}
+
+/* =========================
+   WRAPPER
+========================= */
+.mega-menu-wrapper {
+  position: static;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/* =========================
+   MAIN DROPDOWN - FULL WIDTH
+========================= */
+.mega-menu {
+  position: fixed;
+  top: 74px;                 /* same as navbar height */
+  left: 0;
+  right: 0;
+
+  width: 100vw;
+  max-width: 100vw;
+
+  background: rgba(8, 28, 48, 0.98);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 0 0 22px 22px;
+
+  padding: 28px 40px;
+
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px);
-  transition: all 0.3s ease;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  transform: translateY(12px);
+
+  transition: all 0.25s ease;
+
+  z-index: 9999;
+
+  overflow-x: hidden;
 }
 
-.dropdown:hover .products-dropdown {
+/* Show on hover */
+.mega-menu-wrapper:hover .mega-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
-.products-dropdown a {
-  display: block;
-  padding: 12px 16px;
-  color: #fff;
+/* =====================================================
+   SERVICES DROPDOWN
+===================================================== */
+.grouped-services-menu {
+  display: grid;
+  grid-template-columns: 2.3fr 1.1fr 1.1fr;
+  gap: 34px;
+
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  align-items: start;
+}
+
+/* =========================
+   GROUPS
+========================= */
+.services-group {
+  min-width: 0;
+}
+
+.group-title {
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* =========================
+   DRONE INTERNAL COLUMNS
+========================= */
+.drone-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.drone-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+}
+
+/* =========================
+   COLUMNS
+========================= */
+.mega-column {
+  min-width: 0;
+}
+
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* =========================
+   MAIN LINKS
+========================= */
+.mega-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  padding: 10px 12px;
+
+  border-radius: 12px;
+
+  color: #ffffff;
   text-decoration: none;
-  transition: background 0.3s ease;
+  font-size: 0.92rem;
+  font-weight: 500;
+
+  transition: all 0.2s ease;
 }
 
-.products-dropdown a:hover {
-  background: #0891b2;
+.mega-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #00c3ff;
 }
 
-/* ================= MEGA MENU ================= */
-.mega-menu {
+.link-icon {
+  width: 22px;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   SECOND LEVEL DROPDOWN
+===================================================== */
+.submenu-wrapper {
+  position: relative;
+}
+
+.submenu-title {
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.submenu-arrow {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: #ffffff;
+}
+
+/* Hidden by default */
+.submenu {
   position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%) translateY(12px);
-  width: 1050px;
-  background: #fff;
-  border-radius: 22px;
-  padding: 28px;
+  top: 0;
+  left: calc(100% + 10px);
+
+  width: 260px;
+  background: #081c30;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+
+  padding: 8px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
   opacity: 0;
   visibility: hidden;
-  transition: all 0.35s ease;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+  transform: translateX(8px);
+
+  transition: all 0.2s ease;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+
+  z-index: 9999;
 }
 
-.dropdown:hover .mega-menu {
+/* Show on hover */
+.submenu-wrapper:hover > .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* Submenu items */
+.submenu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  padding: 10px 12px;
+
+  border-radius: 8px;
+
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.88rem;
+  line-height: 1.4;
+
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.submenu-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #00c3ff;
+}
+
+/* =====================================================
+   THIRD LEVEL DROPDOWN
+===================================================== */
+.nested-submenu-wrapper {
+  position: relative;
+}
+
+.nested-submenu-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.nested-submenu {
+  left: calc(100% + 8px);
+  top: 0;
+}
+
+.nested-submenu-wrapper:hover > .nested-submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* =====================================================
+   DRONE TECH MENU - COMPLETE UPDATED CSS
+===================================================== */
+
+/* Wrapper */
+.mega-menu-wrapper {
+  position: relative;
+}
+
+/* =====================================================
+   MAIN LAYOUT (2 MAIN PARTS)
+===================================================== */
+.drone-tech-layout {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(1180px, 96vw);
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+
+  padding: 24px;
+
+  background: rgba(3, 18, 38, 0.96);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 24px 60px rgba(0,0,0,0.45),
+    0 0 30px rgba(0,195,255,0.08);
+
+  z-index: 9999;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.28s ease;
+}
+
+/* Show on hover */
+.mega-menu-wrapper:hover .drone-tech-layout {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
 }
 
-.mega-menu-grid {
+/* =====================================================
+   EACH MAIN PART
+   Left = Media (Image / Video)
+   Right = Drone List
+===================================================== */
+.drone-part {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
-  gap: 32px;
+  grid-template-columns: 190px 1fr;
+  gap: 18px;
+
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+
+  padding: 18px;
+
+  align-items: stretch;
 }
 
-/* ================= LEFT CARD ================= */
-.mega-card {
-  position: relative;
-  height: 380px;
-  border-radius: 18px;
+/* =====================================================
+   IMAGE CARD (NORMAL DRONES)
+===================================================== */
+.drone-image-card {
+  width: 100%;
+  min-height: 320px;
+
+  border-radius: 16px;
   overflow: hidden;
+
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+
+  box-shadow: 0 10px 24px rgba(0,0,0,0.35);
 }
 
-.mega-card img {
+.drone-image-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
 }
 
-.mega-card-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+.drone-image-card:hover img {
+  transform: scale(1.04);
+}
+
+/* =====================================================
+   VIDEO CARD (HEAVY PAYLOAD DRONES)
+===================================================== */
+.drone-video-card {
+  width: 100%;
+  min-height: 320px;
+
+  border-radius: 16px;
+  overflow: hidden;
+
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+
+  box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+}
+
+.drone-video-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.drone-video-card:hover video {
+  transform: scale(1.04);
+}
+
+/* =====================================================
+   LIST COLUMN
+===================================================== */
+.drone-list-column {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 22px;
+  justify-content: flex-start;
 }
 
-.mega-card-overlay h3 {
-  color: #fff;
-  font-size: 1.2rem;
-  margin-bottom: 10px;
+.column-title {
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+
+  border-bottom: 1px solid rgba(255,255,255,0.12);
 }
 
-.mega-card-overlay a {
-  color: #67e8f9;
-  font-weight: 600;
+/* =====================================================
+   LINK LIST
+===================================================== */
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mega-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 11px 12px;
+  border-radius: 12px;
+
+  color: #eaf4ff;
   text-decoration: none;
-}
-
-/* ================= COLUMNS ================= */
-.mega-column h3 {
-  font-size: 1.15rem;
-  color: #0f172a;
-  margin-bottom: 16px;
-}
-
-.mega-column a {
-  display: block;
-  margin-bottom: 12px;
-  color: #475569;
-  text-decoration: none;
+  font-size: 0.94rem;
   font-weight: 500;
-  transition: color 0.25s ease;
+
+  transition: all 0.25s ease;
 }
 
-.mega-column a:hover {
-  color: #0891b2;
+.mega-link:hover {
+  background: rgba(0,195,255,0.12);
+  color: #00c3ff;
+  transform: translateX(4px);
 }
 
-/* ================= RESPONSIVE ================= */
+.link-icon {
+  width: 22px;
+  min-width: 22px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+/* Large tablets */
 @media (max-width: 1100px) {
-  .mega-menu {
-    width: 95vw;
+  .drone-tech-layout {
+    width: min(96vw, 1000px);
+    gap: 18px;
   }
 
-  .mega-menu-grid {
+  .drone-part {
+    grid-template-columns: 170px 1fr;
+  }
+
+  .drone-image-card,
+  .drone-video-card {
+    min-height: 280px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .drone-tech-layout {
+    width: 95vw;
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .drone-part {
+    grid-template-columns: 170px 1fr;
+  }
+
+  .drone-image-card,
+  .drone-video-card {
+    min-height: 240px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .drone-tech-layout {
+    width: calc(100vw - 20px);
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .drone-part {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .drone-image-card,
+  .drone-video-card {
+    min-height: 190px;
+  }
+
+  .column-title {
+    font-size: 0.98rem;
+  }
+
+  .mega-link {
+    padding: 10px 12px;
+    font-size: 0.92rem;
+  }
+}
+/* =========================================
+   FIX DROPDOWN GOING OUTSIDE THE PAGE
+========================================= */
+
+/* Prevent the whole website from scrolling horizontally */
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Keep the mega menu always inside the viewport */
+.drone-tech-layout {
+  position: absolute;
+  top: calc(100% + 12px);
+
+  /* safer centering */
+  left: 50%;
+  transform: translateX(-50%);
+
+  /* IMPORTANT FIX */
+  width: min(1180px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+
+  box-sizing: border-box;
+}
+
+/* Make the cards shrink properly */
+.drone-part {
+  min-width: 0;
+}
+
+/* Prevent image/video from forcing extra width */
+.drone-image-card,
+.drone-video-card {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Extra safety for medium screens */
+@media (max-width: 1200px) {
+  .drone-tech-layout {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    left: 12px;
+    right: 12px;
+    transform: none;
+  }
+}
+/* =====================================================
+   ROVER DROPDOWN MENU - UPDATED COMPLETE CSS
+===================================================== */
+
+/* Wrapper */
+.rover-dropdown-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/* =====================================================
+   MAIN DROPDOWN CONTAINER
+===================================================== */
+.rover-dropdown-menu {
+  position: fixed;
+  top: 74px; /* navbar height */
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+
+  width: min(920px, 94vw);
+
+  background: rgba(8, 28, 48, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+
+  padding: 24px;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: all 0.25s ease;
+
+  z-index: 9999;
+}
+
+/* Show on hover */
+.rover-dropdown-wrapper:hover .rover-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* =====================================================
+   MAIN LAYOUT (VIDEO + LIST)
+===================================================== */
+.rover-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* =====================================================
+   VIDEO CARD
+===================================================== */
+.rover-video-card {
+  width: 100%;
+  min-height: 360px;
+
+  border-radius: 18px;
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.rover-video-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+  transition: transform 0.35s ease;
+}
+
+.rover-video-card:hover video {
+  transform: scale(1.03);
+}
+
+/* =====================================================
+   LIST COLUMN
+===================================================== */
+.rover-list-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* Title */
+.rover-dropdown-title {
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* List container */
+.rover-dropdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* =====================================================
+   ROVER LINKS
+===================================================== */
+.rover-dropdown-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  padding: 12px 14px;
+
+  border-radius: 12px;
+
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 500;
+
+  transition: all 0.25s ease;
+}
+
+/* Hover effect */
+.rover-dropdown-link:hover {
+  background: rgba(0, 195, 255, 0.12);
+  color: #00c3ff;
+  transform: translateX(4px);
+}
+
+/* Icon */
+.rover-icon {
+  width: 22px;
+  min-width: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+/* Tablets */
+@media (max-width: 900px) {
+
+  .rover-dropdown-menu {
+    width: 95vw;
+    padding: 20px;
+  }
+
+  .rover-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .rover-video-card {
+    min-height: 240px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+
+  .rover-dropdown-menu {
+    width: calc(100vw - 20px);
+    padding: 16px;
+  }
+
+  .rover-video-card {
+    min-height: 190px;
+  }
+
+  .rover-dropdown-title {
+    font-size: 0.98rem;
+  }
+
+  .rover-dropdown-link {
+    padding: 10px 12px;
+    font-size: 0.92rem;
+  }
+}
+
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 1320px) {
+
+  .grouped-services-menu {
+    grid-template-columns: 1fr;
+    min-width: 100%;
+  }
+
+  .drone-columns {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 768px) {
-  .navbar-links {
-    display: none;
+@media (max-width: 1100px) {
+
+  .navbar-container {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 20px;
   }
 
-  .logo-text {
-    font-size: 1.2rem;
+  .navbar-menu {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  .mega-menu {
+    position: static;
+    width: 100%;
+    margin-top: 14px;
+
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .mega-menu:not(.grouped-services-menu) {
+    grid-template-columns: 1fr;
+  }
+
+  .mega-section {
+    flex-direction: column;
+  }
+
+  .brand-promo-card,
+  .mega-card {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  /* Mobile submenu */
+  .submenu,
+  .nested-submenu {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    margin-left: 18px;
+
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+
+    box-shadow: none;
   }
 }
+
+@media (max-width: 640px) {
+
+  .navbar-logo h1 {
+    font-size: 1rem;
+  }
+
+  .navbar-menu {
+    gap: 14px;
+  }
+
+  .navbar-menu > a,
+  .menu-title {
+    height: auto;
+    padding: 8px 0;
+    font-size: 0.92rem;
+  }
+}
+

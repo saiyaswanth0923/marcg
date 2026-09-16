@@ -10,19 +10,14 @@ export default function Particles() {
   const particles = useMemo(() => {
     const count = 150;
     const positions = new Float32Array(count * 3);
-    const velocities = new Float32Array(count * 3);
 
     for (let i = 0; i < count * 3; i += 3) {
-      positions[i] = (Math.random() - 0.5) * 8;
-      positions[i + 1] = (Math.random() - 0.5) * 8;
-      positions[i + 2] = (Math.random() - 0.5) * 4 - 2;
-
-      velocities[i] = (Math.random() - 0.5) * 0.02;
-      velocities[i + 1] = (Math.random() - 0.5) * 0.02;
-      velocities[i + 2] = (Math.random() - 0.5) * 0.01;
+      positions[i] = ((i * 17) % 800) / 100 - 4;
+      positions[i + 1] = ((i * 31) % 800) / 100 - 4;
+      positions[i + 2] = ((i * 47) % 400) / 100 - 2;
     }
 
-    return { positions, velocities, count };
+    return { positions, count };
   }, []);
 
   useFrame(() => {
@@ -30,14 +25,9 @@ export default function Particles() {
       const positions = pointsRef.current.geometry.attributes.position.array;
 
       for (let i = 0; i < particles.count * 3; i += 3) {
-        positions[i] += particles.velocities[i];
-        positions[i + 1] += particles.velocities[i + 1];
-        positions[i + 2] += particles.velocities[i + 2];
-
-        // Wrap around
-        if (Math.abs(positions[i]) > 4) particles.velocities[i] *= -1;
-        if (Math.abs(positions[i + 1]) > 4) particles.velocities[i + 1] *= -1;
-        if (Math.abs(positions[i + 2]) > 2) particles.velocities[i + 2] *= -1;
+        positions[i] = positions[i] > 4 ? -4 : positions[i] + 0.003;
+        positions[i + 1] = positions[i + 1] > 4 ? -4 : positions[i + 1] + 0.002;
+        positions[i + 2] = positions[i + 2] > 2 ? -2 : positions[i + 2] + 0.001;
       }
 
       pointsRef.current.geometry.attributes.position.needsUpdate = true;

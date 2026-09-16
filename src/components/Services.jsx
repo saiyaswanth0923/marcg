@@ -1,18 +1,35 @@
 ﻿"use client";
 
-import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import services from "@/data/services";
+
+import droneServices from "@/data/services";
+import roverServices from "@/data/roverServices";
+import engineeringServices from "@/data/engineeringServices";
+
 import "./Services.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Services() {
   const rowsRef = useRef([]);
+  const [activeCategory, setActiveCategory] = useState("drone");
+
+  // Select services based on active category
+  const services =
+    activeCategory === "drone"
+      ? droneServices
+      : activeCategory === "rover"
+      ? roverServices
+      : engineeringServices;
 
   useEffect(() => {
+    // Clear old ScrollTriggers
+    ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+
     rowsRef.current.forEach((row) => {
       if (!row) return;
 
@@ -66,14 +83,57 @@ export default function Services() {
       );
     });
 
-    return () => ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-  }, []);
+    return () => {
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+    };
+  }, [services]);
 
   return (
     <section id="services" className="services-section">
       <div className="container">
+
+        {/* =====================================================
+            SECTION TITLE
+        ===================================================== */}
         <h2 className="section-title">Our Services</h2>
 
+        {/* =====================================================
+            CATEGORY OPTIONS
+        ===================================================== */}
+        <div className="services-options">
+
+          <button
+            className={`service-option-btn ${
+              activeCategory === "drone" ? "active" : ""
+            }`}
+            onClick={() => setActiveCategory("drone")}
+          >
+            🚁 Drone Services
+          </button>
+
+          <button
+            className={`service-option-btn ${
+              activeCategory === "rover" ? "active" : ""
+            }`}
+            onClick={() => setActiveCategory("rover")}
+          >
+            🤖 Rover Services
+          </button>
+
+          <button
+            className={`service-option-btn ${
+              activeCategory === "engineering" ? "active" : ""
+            }`}
+            onClick={() => setActiveCategory("engineering")}
+          >
+            ⚙️ Other Engineering
+          </button>
+
+        </div>
+
+        {/* =====================================================
+            SERVICES LIST
+        ===================================================== */}
         {services.map((service, index) => (
           <div
             key={service.id}
@@ -82,16 +142,20 @@ export default function Services() {
               index % 2 === 0 ? "normal" : "reverse"
             }`}
           >
+
             {/* Image */}
-            <div className="service-image">
-              <img
-                src={service.heroImage}
-                alt={service.title}
-              />
-            </div>
+ <div className="service-image">
+  <Image
+    src={service.heroImage}
+    alt={service.title}
+    width={800}
+    height={500}
+  />
+</div>
 
             {/* Content */}
             <div className="service-content">
+
               <span className="service-number">
                 {service.number}
               </span>
@@ -105,10 +169,13 @@ export default function Services() {
                   Learn More →
                 </button>
               </Link>
+
             </div>
           </div>
         ))}
+
       </div>
     </section>
   );
 }
+
